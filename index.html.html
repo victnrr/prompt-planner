@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt: Planner de Estudos Digital</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1d2b27;--muted:#5b6b66;--accent:#1f6b5a;--accent-ink:#fff;--line:#d9e2de;--ok:#2d7d46;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a18;--card:#1b2623;--ink:#e8f0ed;--muted:#9fb1ab;--accent:#5fc4a8;--accent-ink:#0c1a16;--line:#2c3b37;--ok:#6fd18c}}
+:root[data-theme="dark"]{--bg:#121a18;--card:#1b2623;--ink:#e8f0ed;--muted:#9fb1ab;--accent:#5fc4a8;--accent-ink:#0c1a16;--line:#2c3b37;--ok:#6fd18c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-ink:#0c1a16}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.steps{margin:0 0 16px;padding-left:1.2em;color:var(--muted);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#prompt{white-space:pre-wrap;font-size:1rem;margin:0;font-family:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+button{display:block;width:100%;max-width:640px;margin:0 auto;border:0;border-radius:12px;padding:16px;font-size:1.1rem;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.done{background:var(--ok);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>Prompt: Planner de Estudos Digital</h1>
+<p class="sub">Copie o texto abaixo e cole em uma conversa nova no Claude.</p>
+<ol class="steps"><li>Toque em <b>Copiar prompt</b>.</li><li>Abra o app do Claude.</li><li>Cole na caixa de mensagem e envie.</li></ol>
+<div class="card"><pre id="prompt">Desenvolva um Planner de Estudos Digital utilizando uma plataforma Low-Code, com foco na organização acadêmica e aplicação do método Pomodoro.
+
+Objetivo: ajudar estudantes a organizar suas tarefas, administrar o tempo e melhorar a produtividade.
+
+Funcionalidades obrigatórias:
+- Cadastro de disciplinas e matérias.
+- Campo para adicionar tarefas e atividades.
+- Definição de prioridades e prazos.
+- Cronômetro Pomodoro configurável.
+- Ciclos de 25 minutos de concentração e 5 minutos de descanso.
+- Pausa longa após quatro ciclos.
+- Indicador visual do tempo restante.
+- Controle de tarefas concluídas e pendentes.
+- Registro de sessões de estudo.
+- Painel com resumo do progresso diário.
+
+Design: interface moderna, organizada, minimalista e intuitiva, com cores que favoreçam a concentração.
+
+Experiência do usuário: todas as funções devem ser fáceis de utilizar, inclusive para pessoas sem conhecimentos técnicos.
+
+Entregue uma aplicação funcional, com navegação simples e recursos realmente utilizáveis.</pre></div>
+</main>
+<div class="bar"><button id="btn" type="button">Copiar prompt</button></div>
+<script>
+var btn=document.getElementById('btn'),el=document.getElementById('prompt');
+function ok(){btn.textContent='Copiado! Agora cole no Claude';btn.classList.add('done');setTimeout(function(){btn.textContent='Copiar prompt';btn.classList.remove('done')},3000)}
+function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+var t=document.createElement('textarea');t.value=el.textContent;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.focus();t.select();
+var good=false;try{good=document.execCommand('copy')}catch(e){}document.body.removeChild(t);
+if(good){ok()}else{btn.textContent='Texto selecionado: toque e segure para copiar'}}
+btn.addEventListener('click',function(){
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.textContent).then(ok,fallback)}else{fallback()}
+});
+</script>
+</body>
+</html>
